@@ -214,10 +214,11 @@ export async function apply(ctx: Context, entryConfig: Partial<Record<keyof Conf
         prompt = applyWorkflowParameters(prompt, meta.parameters, meta.values ?? {}, objectInfo, await store.loadMediaSizes(), loaded)
       }
       const extraData: Record<string, unknown> = {}
-      if (meta.workflowId !== undefined && meta.workflowId !== null && meta.workflowName !== null) {
-        // ComfyUI's job metadata derives workflow_id from extra_pnginfo.workflow.id.
-        extraData['extra_pnginfo'] = { workflow: { id: meta.workflowId, name: meta.workflowName } }
-      }
+      // Do not put a partial UI-graph stub into extra_pnginfo.workflow: ComfyUI
+      // writes it into the PNG "workflow" tEXt chunk, and dragging such an image
+      // back into ComfyUI crashes loadGraphData (TypeError: e is not iterable).
+      // Leaving it unset keeps only "prompt" (API format) in the PNG, which
+      // ComfyUI reloads normally.
       const promptId = await client.queuePrompt(prompt, { extraData })
       tracker.track({ promptId, ts: new Date().toISOString(), workflowName: meta.workflowName, source: meta.source })
       return promptId
