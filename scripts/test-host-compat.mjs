@@ -1,6 +1,6 @@
 /**
  * Offline host-compatibility test: install gate, load seam and the jobs
- * contract, across every dsh line `engines.dsh` admits (0.1.2 … 0.2.x).
+ * contract, across every dsh line `engines.dsh` admits (0.3.x … 0.4.x).
  *
  * Drives the plugin's public entry `apply(ctx, entryConfig)` from the built
  * bundle (../lib/index.js) against a stub host context that models ONLY the
@@ -346,18 +346,24 @@ const gates = {
   'dsh-settings peer': manifest.peerDependencies?.['@deepseek-ai/dsh-settings'],
 }
 const mustSatisfy = [
-  '0.1.2-alpha.4',
-  '0.1.5-alpha.1',
-  '0.1.6-alpha.1',
-  '0.1.7-alpha.1',
-  '0.1.7-rc.2',
-  '0.2.0-rc.1',
-  '0.2.0-rc.2',
-  '0.2.0',
-  '0.2.1-alpha.1',
-  '0.2.1-rc.2',
+  '0.3.0-rc.4',
+  '0.3.0-rc.5',
+  '0.3.0',
+  '0.3.1',
+  '0.4.0-rc.1',
+  '0.4.0',
+  '0.4.1',
 ]
-const mustNotSatisfy = ['0.1.1', '0.3.0-alpha.1', '0.3.0']
+const mustNotSatisfy = [
+  '0.1.1',
+  '0.2.1-rc.2',
+  '0.2.1',
+  '0.3.0-alpha.1',
+  '0.4.0-alpha.3',
+  '0.4.0-rc.0',
+  '0.5.0-0',
+  '0.5.0',
+]
 for (const [gate, range] of Object.entries(gates)) {
   check(`manifest declares ${gate}`, typeof range === 'string' && range.length > 0, `range=${JSON.stringify(range)}`)
   if (typeof range !== 'string') continue
